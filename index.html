@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just One - Análisis Numérico</title>
+</head>
+<body>
+    <h1>Just One - Motor Numérico</h1>
+    
+    <div id="config-section" style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;">
+        <label for="api-key">API Key (Google Cloud):</label>
+        <input type="password" id="api-key" placeholder="AIzaSy...">
+        <p><small>T actual: <span id="display-t">0.75</span> (Ronda: <span id="display-round">1</span>)</small></p>
+    </div>
+
+    <div id="game-section">
+        <p>Ingresa las pistas dadas por los jugadores (separadas por comas):</p>
+        <input type="text" id="words-input" style="width: 300px;" placeholder="ej. árbol, hoja, rama, pino">
+        <button id="btn-process">Procesar y Eliminar</button>
+    </div>
+
+    <div id="results-section" style="margin-top: 20px;">
+        <h3>Resultados:</h3>
+        <ul id="results-list"></ul>
+    </div>
+
+    <script src="js/numerical.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
