@@ -49,10 +49,26 @@ btnProcess.addEventListener('click', async () => {
         // 3. Comparar Similitud y decidir eliminaciones
         // Usamos un Set para marcar los índices de palabras que deben morir
         let indicesAEliminar = new Set();
+        let missingEmbeddings = new Set();
 
         for (let i = 0; i < words.length; i++) {
             for (let j = i + 1; j < words.length; j++) {
-                const sim = cosineSimilarity(embeddings[i], embeddings[j]);
+                const vecA = embeddings[i];
+                const vecB = embeddings[j];
+
+                if (!Array.isArray(vecA) || !Array.isArray(vecB)) {
+                    missingEmbeddings.add(i);
+                    missingEmbeddings.add(j);
+                    console.warn('Falta embedding para par:', { i, j, wordA: words[i], wordB: words[j], vecA, vecB });
+                    continue;
+                }
+
+                if (vecA.length !== vecB.length) {
+                    console.warn('Dimensión distinta entre vectores:', { i, j, lenA: vecA.length, lenB: vecB.length });
+                    continue;
+                }
+
+                const sim = cosineSimilarity(vecA, vecB);
                 console.log(`Similitud entre "${words[i]}" y "${words[j]}": ${sim.toFixed(4)}`);
 
                 if (sim > gameState.currentT) {
@@ -60,6 +76,10 @@ btnProcess.addEventListener('click', async () => {
                     indicesAEliminar.add(j);
                 }
             }
+        }
+
+        if (missingEmbeddings.size > 0) {
+            alert('Error: faltan embeddings para algunas palabras. Revisa la consola para más detalles.');
         }
 
         // 4. Mostrar resultados en la pantalla

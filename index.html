@@ -3,30 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Just One - Análisis Numérico</title>
+    <title>Just One AI - Proyecto de Análisis Numérico</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Unos ajustes extra rápidos por si acaso el CSS externo no carga de inmediato */
+        .help-text { font-size: 0.75rem; color: #64748b; margin-top: -5px; margin-bottom: 10px; }
+        .status-item { display: flex; flex-direction: column; align-items: center; }
+        #results-container { margin-top: 20px; border-top: 2px dashed #e2e8f0; padding-top: 15px; }
+    </style>
 </head>
 <body>
-    <h1>Just One - Motor Numérico</h1>
+
+    <div class="container">
+        <header>
+            <h1>Just One AI 🤖</h1>
+            <p style="text-align: center;"><small>Calibración de Dificultad mediante Métodos Numéricos</small></p>
+        </header>
+        
+        <div class="status-bar">
+            <div class="status-item">
+                <span>Ronda</span>
+                <b id="display-round">1</b>
+            </div>
+            <div class="status-item">
+                <span>Umbral (T)</span>
+                <b id="display-t">0.7500</b>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="api-key" placeholder="Pega tu API Key de Google Cloud">
+            <p class="help-text">Tu clave se usa solo localmente para las consultas de IA.</p>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="words-input" placeholder="pistas, separadas, por, coma">
+            <p class="help-text">Ejemplo: árbol, rama, hoja, pino, verde</p>
+        </div>
+        
+        <button id="btn-process">Analizar Pistas</button>
+
+        <div id="results-container">
+            <h3>Resultados:</h3>
+            <ul id="results-list">
+                <li style="color: #94a3b8; font-style: italic;">Esperando pistas para procesar...</li>
+            </ul>
+        </div>
+    </div>
     
-    <div id="config-section" style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;">
-        <label for="api-key">API Key (Google Cloud):</label>
-        <input type="password" id="api-key" placeholder="AIzaSy...">
-        <p><small>T actual: <span id="display-t">0.75</span> (Ronda: <span id="display-round">1</span>)</small></p>
-    </div>
-
-    <div id="game-section">
-        <p>Ingresa las pistas dadas por los jugadores (separadas por comas):</p>
-        <input type="text" id="words-input" style="width: 300px;" placeholder="ej. árbol, hoja, rama, pino">
-        <button id="btn-process">Procesar y Eliminar</button>
-    </div>
-
-    <div id="results-section" style="margin-top: 20px;">
-        <h3>Resultados:</h3>
-        <ul id="results-list"></ul>
-    </div>
-
     <script src="js/numerical.js"></script>
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
+
 </body>
 </html>

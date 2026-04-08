@@ -12,8 +12,13 @@
  * Retorna un valor entre 0.0 (ortogonales/diferentes) y 1.0 (idénticos).
  */
 function cosineSimilarity(vecA, vecB) {
+    if (!Array.isArray(vecA) || !Array.isArray(vecB)) {
+        console.warn('cosineSimilarity: vector inválido', { vecA, vecB });
+        return 0;
+    }
     if (vecA.length !== vecB.length) {
-        throw new Error("Los vectores deben tener la misma dimensión");
+        console.warn('cosineSimilarity: longitudes distintas', { lenA: vecA.length, lenB: vecB.length });
+        return 0;
     }
 
     let dotProduct = 0;
@@ -27,7 +32,7 @@ function cosineSimilarity(vecA, vecB) {
     }
 
     if (normA === 0 || normB === 0) return 0;
-    
+
     return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
 }
 
